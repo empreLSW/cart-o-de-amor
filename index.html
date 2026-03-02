@@ -314,31 +314,8 @@ function iniciarChuvaCoracoes(){
 
 // spawn hearts on click or pointer move
 function adicionarEventosInterativos(){
-    // only generate hearts if the letter has been opened
-    document.body.addEventListener('click', function(e){
-        if (!cartaAberta) return; // ignore before opening
-        // spawn a small burst of hearts across the screen
-        for (let i = 0; i < 7; i++) {
-            gerarCoracao();
-        }
-    });
-    document.body.addEventListener('mousemove', function(e){
-        if (!cartaAberta) return;
-        // only a few on move to avoid spam
-        if (e.buttons !== 0) return; // only when pressing mouse
-        gerarCoracao(e.clientX, e.clientY);
-    });
-    document.body.addEventListener('touchmove', function(e){
-        if (!cartaAberta) return;
-        e.preventDefault();
-        const touch = e.touches[0];
-        gerarCoracao(touch.clientX, touch.clientY);
-    }, {passive:false});
-    document.body.addEventListener('touchstart', function(e){
-        if (!cartaAberta) return;
-        const touch = e.touches[0];
-        gerarCoracao(touch.clientX, touch.clientY);
-    });
+    // no click/touch listeners anymore; hearts will only appear from the automatic rain
+    // this ensures the page can scroll freely after opening the carta
 }
 
 function atualizarContador(){
